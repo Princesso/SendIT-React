@@ -1,11 +1,12 @@
 ## Send-IT
+
 [![Build Status](https://travis-ci.org/Princesso/SendIT-React.svg?branch=master)](https://travis-ci.org/Princesso/SendIT-React)
 [![Coverage Status](https://coveralls.io/repos/github/Princesso/SendIT-React/badge.svg?branch=chore-fixes)](https://coveralls.io/github/Princesso/SendIT-React?branch=chore-fixes)
-
 
 SendIT is a courier service that helps users deliver parcels to different destinations. SendIT provides courier quotes based on weight categories.
 
 ## Features
+
 There are two types of users admin and regular user
 Users can Register if they have no account or login otherwise
 Users can create a new parcel delivery order by adding required fields
@@ -26,6 +27,7 @@ React: An open source library for building user interfaces.
 https://sendit-it-react.herokuapp.com/
 
 ## Link to API endpoints
+
 https://sendit-it.herokuapp.com/
 
 View all parcel delivery ordes: /api/v1/parcels
