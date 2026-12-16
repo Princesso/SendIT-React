@@ -1,3 +1,9 @@
 node_modules
-.env
 dist
+coverage
+.env
+.env.*
+!.env.example
+*.local
+.DS_Store
+npm-debug.log*
