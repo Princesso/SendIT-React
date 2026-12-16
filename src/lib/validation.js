@@ -14,6 +14,7 @@ export const rules = {
   newPassword: [
     required('Password'),
     (v) => (String(v).length >= 8 ? '' : 'Use at least 8 characters'),
+    (v) => (String(v).length <= 72 ? '' : 'Use 72 characters or fewer'),
     (v) => (/[A-Za-z]/.test(v) && /\d/.test(v) ? '' : 'Mix letters and numbers'),
   ],
   firstname: [required('First name'), maxLength('First name', 30)],

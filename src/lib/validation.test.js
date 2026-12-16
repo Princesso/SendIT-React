@@ -30,6 +30,7 @@ describe('validate', () => {
       /letters and numbers/,
     );
     expect(validate({ p: 'longenough1' }, { p: rules.newPassword })).toEqual({});
+    expect(validate({ p: 'a1'.repeat(37) }, { p: rules.newPassword }).p).toMatch(/72/);
   });
 
   it('rejects out-of-range weights', () => {
