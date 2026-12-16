@@ -1,4 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { QueryClientProvider } from '@tanstack/react-query';
+import { Toaster } from 'sonner';
+import { createQueryClient } from './lib/queryClient.js';
+
+const queryClient = createQueryClient();
 
 function Home() {
   return (
@@ -9,12 +14,22 @@ function Home() {
   );
 }
 
+/** Route table, exported so tests can render it inside a MemoryRouter. */
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+    </Routes>
+  );
+}
+
 export default function App() {
   return (
-    <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-      </Routes>
-    </BrowserRouter>
+    <QueryClientProvider client={queryClient}>
+      <BrowserRouter>
+        <AppRoutes />
+        <Toaster richColors closeButton position="top-right" />
+      </BrowserRouter>
+    </QueryClientProvider>
   );
 }
