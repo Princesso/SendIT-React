@@ -7,6 +7,7 @@ import AuthLayout from './components/layout/AuthLayout.jsx';
 import { createQueryClient } from './lib/queryClient.js';
 import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
+import Signup from './pages/Signup.jsx';
 
 const queryClient = createQueryClient();
 
@@ -18,6 +19,7 @@ export function AppRoutes() {
       <Route element={<GuestOnly />}>
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
         </Route>
       </Route>
     </Routes>
