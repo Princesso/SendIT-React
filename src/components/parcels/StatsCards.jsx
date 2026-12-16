@@ -1,13 +1,7 @@
 import { CheckCircle2, Package, Truck, XCircle } from 'lucide-react';
 import Card from '../ui/Card.jsx';
 import Skeleton from '../ui/Skeleton.jsx';
-
-export function countByStatus(parcels = []) {
-  return parcels.reduce(
-    (acc, p) => ({ ...acc, total: acc.total + 1, [p.status]: (acc[p.status] ?? 0) + 1 }),
-    { total: 0, pending: 0, delivered: 0, canceled: 0 },
-  );
-}
+import { countByStatus } from '../../lib/parcelFilters.js';
 
 const cards = [
   { key: 'total', label: 'All orders', icon: Package, tone: 'bg-brand-50 text-brand-600' },

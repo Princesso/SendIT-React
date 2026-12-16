@@ -8,7 +8,8 @@ import EmptyState from '../components/ui/EmptyState.jsx';
 import ErrorState from '../components/ui/ErrorState.jsx';
 import PageHeader from '../components/layout/PageHeader.jsx';
 import StatsCards from '../components/parcels/StatsCards.jsx';
-import ParcelFilters, { filterParcels } from '../components/parcels/ParcelFilters.jsx';
+import ParcelFilters from '../components/parcels/ParcelFilters.jsx';
+import { filterParcels } from '../lib/parcelFilters.js';
 import ParcelList, { ParcelListSkeleton } from '../components/parcels/ParcelList.jsx';
 
 export default function Dashboard() {

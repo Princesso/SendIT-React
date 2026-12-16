@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { useAuth } from '../auth/useAuth.js';
-import { safeRedirect } from '../auth/guards.jsx';
+import { safeRedirect } from '../auth/redirect.js';
 import { rules, validate } from '../lib/validation.js';
 import Button from '../components/ui/Button.jsx';
 import Field from '../components/ui/Field.jsx';

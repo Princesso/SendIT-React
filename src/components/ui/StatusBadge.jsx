@@ -18,10 +18,6 @@ const styles = {
   },
 };
 
-export function statusLabel(status) {
-  return styles[status]?.label ?? status;
-}
-
 export default function StatusBadge({ status, className }) {
   const style = styles[status] ?? styles.canceled;
   return (

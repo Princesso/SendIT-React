@@ -3,7 +3,8 @@ import { Route, Routes } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { renderWithProviders } from '../test/render.jsx';
 import { makeToken } from '../test/tokens.js';
-import { GuestOnly, RequireAdmin, RequireAuth, safeRedirect } from './guards.jsx';
+import { GuestOnly, RequireAdmin, RequireAuth } from './guards.jsx';
+import { safeRedirect } from './redirect.js';
 
 function routes() {
   return (
