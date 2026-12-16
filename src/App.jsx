@@ -2,8 +2,11 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { Toaster } from 'sonner';
 import AuthProvider from './auth/AuthProvider.jsx';
+import { GuestOnly } from './auth/guards.jsx';
+import AuthLayout from './components/layout/AuthLayout.jsx';
 import { createQueryClient } from './lib/queryClient.js';
 import Landing from './pages/Landing.jsx';
+import Login from './pages/Login.jsx';
 
 const queryClient = createQueryClient();
 
@@ -12,6 +15,11 @@ export function AppRoutes() {
   return (
     <Routes>
       <Route path="/" element={<Landing />} />
+      <Route element={<GuestOnly />}>
+        <Route element={<AuthLayout />}>
+          <Route path="/login" element={<Login />} />
+        </Route>
+      </Route>
     </Routes>
   );
 }
