@@ -1,6 +1,6 @@
 import axios from 'axios'
 
-const root = 'https://sendit-it.herokuapp.com';
+const root = process.env.API_URL || 'http://localhost:4000';
 export const userLogin = (loginData) => (dispatch) => {
  return axios
   .post(`${root}/api/v1/auth/login`, loginData)
@@ -24,7 +24,7 @@ export const userLogout = () => (dispatch) => {
 
 export const userSignup = (signupData) => (dispatch) => {
   return axios
-  .post('https://sendit-it.herokuapp.com/api/v1/auth/signup', signupData)
+  .post(`${root}/api/v1/auth/signup`, signupData)
   .then((response)=> {
       dispatch({
         type: 'USER_SIGNUP_SUCCESSFUL',

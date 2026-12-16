@@ -1,7 +1,7 @@
 import axios from 'axios'
 import {getUserToken} from '../auth/authorizeUser'
 
-const root = 'https://sendit-it.herokuapp.com';
+const root = process.env.API_URL || 'http://localhost:4000';
 export const getUserParcels = () => (dispatch) => {
  return axios
     .get(`${root}/api/v1/parcels`, {
