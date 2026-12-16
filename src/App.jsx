@@ -10,6 +10,7 @@ import Landing from './pages/Landing.jsx';
 import Login from './pages/Login.jsx';
 import Signup from './pages/Signup.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import NewParcel from './pages/NewParcel.jsx';
 
 const queryClient = createQueryClient();
 
@@ -27,6 +28,7 @@ export function AppRoutes() {
       <Route element={<RequireAuth />}>
         <Route element={<AppLayout />}>
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/parcels/new" element={<NewParcel />} />
         </Route>
       </Route>
     </Routes>
